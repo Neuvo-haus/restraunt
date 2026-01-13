@@ -9,6 +9,8 @@ export interface MenuItem {
   category: 'Lunch' | 'Dinner' | 'Desserts' | 'Drinks';
   dietary: 'Veg' | 'Non-Veg';
   isSpicy?: boolean;
+  isChefSpecial?: boolean;
+  ingredients?: string[];
 }
 
 export interface CartItem extends MenuItem {

@@ -71,7 +71,13 @@ const CartDrawer: React.FC = () => {
                         <h3 className="font-bold text-gray-900 dark:text-white line-clamp-1">{item.name}</h3>
                         <p className="font-bold text-mirchi-saffron">${(item.price * item.quantity).toFixed(2)}</p>
                       </div>
-                      <p className="text-xs text-gray-500">{item.dietary}</p>
+                      
+                      {/* Description Snippet */}
+                      <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1 mt-0.5 leading-relaxed">
+                        {item.description}
+                      </p>
+                      
+                      <p className="text-[10px] uppercase font-bold text-gray-400 mt-1">{item.dietary}</p>
                       
                       <div className="flex justify-between items-center mt-2">
                         <div className="flex items-center gap-3 bg-gray-100 dark:bg-gray-900 rounded-lg p-1">

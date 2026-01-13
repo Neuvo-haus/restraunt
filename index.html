@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>It's Mirchi | Modern Indian Cuisine</title>
+    <title>Neuvo Taste | The Evolution of Flavor</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS (CDN kept for simplicity to match existing config logic) -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Tailwind Config -->
@@ -21,22 +21,32 @@
           extend: {
             colors: {
               mirchi: {
-                red: '#D32F2F',       /* Chili Red */
-                saffron: '#FF9800',   /* Deep Saffron */
-                turmeric: '#FFC107',  /* Turmeric Yellow */
-                green: '#388E3C',     /* Leaf Green */
-                charcoal: '#121212',  /* Dark Theme BG */
-                cream: '#FAFAFA',     /* Light Theme BG */
-                paper: '#FFFFFF',     /* Light Theme Card */
-                night: '#1E1E1E',     /* Dark Theme Card */
+                /* Vibrant "Neuvo" Palette */
+                red: '#FF005C',       /* Neon Pink/Red */
+                saffron: '#FF7B00',   /* Electric Orange */
+                turmeric: '#FFEA00',  /* Neon Yellow */
+                green: '#00F5D4',     /* Bright Cyan/Mint */
+                charcoal: '#0D0221',  /* Deep Void Purple */
+                cream: '#FFFFFF',     /* Pure White */
+                paper: '#F3F4F6',     /* Light Gray */
+                night: '#240046',     /* Rich Violet Background */
+                accent: '#7209B7',    /* Deep Purple Accent */
               }
             },
             fontFamily: {
               sans: ['Lato', 'sans-serif'],
               serif: ['Playfair Display', 'serif'],
             },
-            backgroundImage: {
-              'spice-pattern': "url('https://www.transparenttextures.com/patterns/cubes.png')", 
+            animation: {
+              'blob': 'blob 7s infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              }
             }
           }
         }
@@ -46,52 +56,48 @@
     <style>
       /* Custom Scrollbar */
       ::-webkit-scrollbar {
-        width: 8px;
+        width: 10px;
       }
       ::-webkit-scrollbar-track {
-        background: #f1f1f1; 
+        background: #0D0221; 
       }
       ::-webkit-scrollbar-thumb {
-        background: #D32F2F; 
-        border-radius: 4px;
+        background: linear-gradient(180deg, #FF005C, #FF7B00); 
+        border-radius: 5px;
+        border: 2px solid #0D0221;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #b71c1c; 
+        background: linear-gradient(180deg, #FF7B00, #FFEA00); 
       }
       
-      .dark ::-webkit-scrollbar-track {
-        background: #121212;
+      .light ::-webkit-scrollbar-track {
+        background: #F3F4F6;
       }
       
       /* Utilities */
       .glass-nav {
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
       }
       .dark .glass-nav {
-        background: rgba(18, 18, 18, 0.85);
+        background: rgba(13, 2, 33, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
       }
       
-      /* Lenis Recommended CSS */
-      html.lenis, html.lenis body {
-        height: auto;
+      /* Typography Selection */
+      ::selection {
+        background: #FF005C;
+        color: white;
       }
 
-      .lenis.lenis-smooth {
-        scroll-behavior: auto !important;
-      }
-
-      .lenis.lenis-smooth [data-lenis-prevent] {
-        overscroll-behavior: contain;
-      }
-
-      .lenis.lenis-stopped {
-        overflow: hidden;
-      }
-
-      .lenis.lenis-scrolling iframe {
-        pointer-events: none;
+      /* Vibrant Gradients */
+      .text-gradient-vibrant {
+        background: linear-gradient(to right, #FF005C, #FF7B00, #FFEA00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
     </style>
 <script type="importmap">
@@ -109,7 +115,7 @@
 }
 </script>
 </head>
-  <body class="bg-mirchi-cream text-gray-800 dark:bg-mirchi-charcoal dark:text-gray-100 transition-colors duration-500 ease-in-out">
+  <body class="bg-mirchi-cream text-gray-900 dark:bg-mirchi-charcoal dark:text-gray-100 transition-colors duration-500 ease-in-out">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

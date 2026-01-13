@@ -8,7 +8,9 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 24.00,
     image: 'https://picsum.photos/seed/butterchicken/400/300',
     category: 'Dinner',
-    dietary: 'Non-Veg'
+    dietary: 'Non-Veg',
+    isChefSpecial: true,
+    ingredients: ['Chicken Thighs', 'Tomato Puree', 'Fenugreek Leaves', 'Heavy Cream', 'Butter', 'Garlic', 'Ginger', 'Kashmiri Chili']
   },
   {
     id: '2',
@@ -18,7 +20,8 @@ export const MENU_ITEMS: MenuItem[] = [
     image: 'https://picsum.photos/seed/roganjosh/400/300',
     category: 'Dinner',
     dietary: 'Non-Veg',
-    isSpicy: true
+    isSpicy: true,
+    ingredients: ['Lamb Shoulder', 'Yogurt', 'Kashmiri Chili', 'Fennel Powder', 'Ginger Powder', 'Mustard Oil', 'Cloves', 'Cardamom']
   },
   {
     id: '3',
@@ -27,7 +30,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 22.00,
     image: 'https://picsum.photos/seed/paneer/400/300',
     category: 'Dinner',
-    dietary: 'Veg'
+    dietary: 'Veg',
+    ingredients: ['Paneer (Cottage Cheese)', 'Bell Peppers', 'Onions', 'Tomato', 'Yogurt', 'Turmeric', 'Cumin', 'Coriander']
   },
   {
     id: '4',
@@ -36,7 +40,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 10.00,
     image: 'https://picsum.photos/seed/samosa/400/300',
     category: 'Lunch',
-    dietary: 'Veg'
+    dietary: 'Veg',
+    ingredients: ['Potatoes', 'Green Peas', 'Maida Flour', 'Cumin Seeds', 'Green Chili', 'Ginger', 'Garam Masala']
   },
   {
     id: '5',
@@ -46,7 +51,9 @@ export const MENU_ITEMS: MenuItem[] = [
     image: 'https://picsum.photos/seed/fishcurry/400/300',
     category: 'Dinner',
     dietary: 'Non-Veg',
-    isSpicy: true
+    isSpicy: true,
+    isChefSpecial: true,
+    ingredients: ['Barramundi Fillet', 'Coconut Milk', 'Tamarind Paste', 'Dry Red Chilies', 'Coriander Seeds', 'Mustard Seeds', 'Curry Leaves']
   },
   {
     id: '6',
@@ -55,7 +62,9 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 6.50,
     image: 'https://picsum.photos/seed/lassi/400/300',
     category: 'Drinks',
-    dietary: 'Veg'
+    dietary: 'Veg',
+    isChefSpecial: true,
+    ingredients: ['Yogurt', 'Alphonso Mango Pulp', 'Sugar', 'Cardamom Powder', 'Saffron', 'Ice Cubes']
   },
   {
     id: '7',
@@ -64,7 +73,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 12.00,
     image: 'https://picsum.photos/seed/gulab/400/300',
     category: 'Desserts',
-    dietary: 'Veg'
+    dietary: 'Veg',
+    ingredients: ['Milk Powder', 'Maida Flour', 'Sugar', 'Rose Water', 'Cardamom', 'Ghee']
   },
   {
     id: '8',
@@ -73,7 +83,8 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 18.00,
     image: 'https://picsum.photos/seed/tandoorisalad/400/300',
     category: 'Lunch',
-    dietary: 'Non-Veg'
+    dietary: 'Non-Veg',
+    ingredients: ['Chicken Breast', 'Mixed Greens', 'Cherry Tomatoes', 'Cucumber', 'Mint', 'Yogurt', 'Lemon Juice', 'Chat Masala']
   }
 ];
 

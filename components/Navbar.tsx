@@ -37,6 +37,8 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
     { name: 'Contact', path: '/contact' },
   ];
 
+  const logoName = "Neuvo Taste";
+
   return (
     <motion.nav
       variants={{
@@ -47,11 +49,21 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className="fixed top-6 left-0 right-0 z-50 mx-auto w-[95%] max-w-6xl"
     >
-      <div className="glass-nav rounded-full px-6 py-3 shadow-2xl border border-white/20 dark:border-gray-800 flex items-center justify-between relative overflow-hidden">
+      <div className="glass-nav rounded-full px-6 py-3 shadow-2xl flex items-center justify-between relative overflow-hidden transition-colors">
         
-        {/* Logo */}
-        <NavLink to="/" className="text-2xl font-serif font-bold text-mirchi-red tracking-wide z-10 relative">
-          It's Mirchi
+        {/* Animated Logo */}
+        <NavLink to="/" className="text-2xl font-serif font-bold text-mirchi-red tracking-wide z-10 relative flex overflow-hidden">
+          {logoName.split('').map((char, index) => (
+            <motion.span
+              key={index}
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: index * 0.05, type: "spring", stiffness: 100 }}
+              className="inline-block"
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </motion.span>
+          ))}
         </NavLink>
 
         {/* Desktop Links */}
@@ -80,8 +92,10 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
         {/* Actions */}
         <div className="flex items-center gap-3">
             {/* Cart Button */}
-            <button
+            <motion.button
                 onClick={toggleCart}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
                 className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10 relative text-gray-700 dark:text-gray-200"
                 aria-label="Open Cart"
             >
@@ -98,11 +112,13 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                         </motion.span>
                     )}
                 </AnimatePresence>
-            </button>
+            </motion.button>
 
             {/* Theme Toggle */}
-            <button
+            <motion.button
                 onClick={toggleTheme}
+                whileHover={{ scale: 1.1, rotate: 15 }}
+                whileTap={{ scale: 0.9, rotate: -15 }}
                 className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10"
                 aria-label="Toggle Theme"
             >
@@ -111,39 +127,45 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                 ) : (
                 <Sun size={20} className="text-mirchi-turmeric" />
                 )}
-            </button>
+            </motion.button>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden z-10 flex">
-                <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                <motion.button 
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
+                </motion.button>
             </div>
         </div>
       </div>
 
       {/* Mobile Menu Dropdown */}
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -20, scale: 0.95 }}
-          className="absolute top-20 left-0 right-0 glass-nav rounded-2xl p-6 shadow-2xl md:hidden flex flex-col gap-4 items-center border border-white/20"
-        >
-          {links.map((link) => (
-            <NavLink
-              key={link.name}
-              to={link.path}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className={({ isActive }) => 
-                `text-lg font-medium ${isActive ? 'text-mirchi-red font-bold' : 'text-gray-800 dark:text-gray-100'}`
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
-        </motion.div>
-      )}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            className="absolute top-20 left-0 right-0 glass-nav rounded-2xl p-6 shadow-2xl md:hidden flex flex-col gap-4 items-center border border-white/20"
+          >
+            {links.map((link) => (
+              <NavLink
+                key={link.name}
+                to={link.path}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={({ isActive }) => 
+                  `text-lg font-medium ${isActive ? 'text-mirchi-red font-bold' : 'text-gray-800 dark:text-gray-100'}`
+                }
+              >
+                {link.name}
+              </NavLink>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 };
